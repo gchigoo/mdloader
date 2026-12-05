@@ -1,0 +1,33 @@
+[package]
+name = "mdloader"
+version = "0.1.0"
+description = "A Typora-style live-rendering Markdown desktop editor with GitHub Light & Dark themes"
+authors = ["mdloader"]
+edition = "2021"
+
+[lib]
+name = "mdloader_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+open = "5"
+dirs = "5"
+comrak = { version = "1.3.0", default-features = false }
+ignore = "0.4.35"
+notify-debouncer-full = "0.8.0"
+encoding_rs = "0.8.44"
+chardetng = "1.0.0"
+trash = "5.4.0"
+regex = "1.13.2"
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows-core = "0.62"
